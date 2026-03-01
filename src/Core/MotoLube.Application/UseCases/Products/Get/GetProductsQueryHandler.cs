@@ -1,6 +1,5 @@
 ﻿using MotoLube.Application.Abstractions.Messaging;
 using MotoLube.Application.DTOs.Requests;
-using MotoLube.Application.Extensions.Mappers;
 using MotoLube.Domain.Repositories;
 using SharedKernel.Pagination;
 using SharedKernel.Results;
@@ -21,7 +20,13 @@ internal sealed class GetProductsQueryHandler(IProductRepository repo) : IQueryH
             page,
             size,
             query.Filters,
-            selector: p => p.ToResponse(),
+            selector: p => new ProductResponse(
+                p.Id,
+                p.Name,
+                p.Description ?? string.Empty,
+                p.Price,
+                p.Sku,
+                p.Stock),
             cancellationToken);
 
         int totalCount = await repo.CountAsync();

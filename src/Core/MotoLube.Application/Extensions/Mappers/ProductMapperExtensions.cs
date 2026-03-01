@@ -10,7 +10,7 @@ internal static class ProductMapperExtensions
         public ProductResponse ToResponse() => 
             new(source.Id,
                 source.Name,
-                source.Description!,
+                source.Description ?? string.Empty,
                 source.Price,
                 source.Sku,
                 source.Stock);

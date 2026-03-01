@@ -1,6 +1,7 @@
 using Scalar.AspNetCore;
 using MotoLube.Persistence;
 using MotoLube.Application;
+using MotoLube.API.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,10 +21,8 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.MapScalarApiReference(opt =>
-    {
-        opt.Title = "MotoLube API Reference";
-    });
+    app.MapScalarApiReference();
+    app.ApplyMigrations();
 }
 
 app.UseHttpsRedirection();

@@ -42,7 +42,7 @@ internal sealed class ProductRepository(AppDbContext context) : Repository<Produ
         }
 
         Expression<Func<Product, object>> keySelector = _sortableColumns.GetValueOrDefault(
-            pagingFilters.SortColumn!,
+            pagingFilters.SortColumn ?? string.Empty,
             defaultValue: p => p.Name);
 
         query = pagingFilters.SortOrder is SortOrder.Desc
