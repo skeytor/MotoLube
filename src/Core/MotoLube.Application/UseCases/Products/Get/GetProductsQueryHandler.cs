@@ -7,7 +7,7 @@ using SharedKernel.Results;
 
 namespace MotoLube.Application.UseCases.Products.Get;
 
-public sealed record GetProductsQuery(PagingParameters Paging, PagingFilters Filters) : IQuery<PagedList<ProductResponse>>;
+public sealed record GetProductsQuery(PagingParameters Paging, SearchFilters Filters) : IQuery<PagedList<ProductResponse>>;
 
 internal sealed class GetProductsQueryHandler(IProductRepository repo) : IQueryHandler<GetProductsQuery, PagedList<ProductResponse>>
 {
