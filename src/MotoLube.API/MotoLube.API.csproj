@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Core\MotoLube.Application\MotoLube.Application.csproj" />
+    <ProjectReference Include="..\Core\MotoLube.Persistence\MotoLube.Persistence.csproj" />
     <ProjectReference Include="..\SharedKernel\SharedKernel.csproj" />
   </ItemGroup>
 

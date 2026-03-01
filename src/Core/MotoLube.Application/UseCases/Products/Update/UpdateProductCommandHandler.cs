@@ -10,8 +10,7 @@ namespace MotoLube.Application.UseCases.Products.Update;
 
 public sealed record UpdateProductCommand(Guid ProductId, UpdateProductRequest Request) : ICommand;
 
-internal class UpdateProductCommandHandler(IProductRepository repo, IUnitOfWork unit) 
-    : ICommandHandler<UpdateProductCommand>
+internal sealed class UpdateProductCommandHandler(IProductRepository repo, IUnitOfWork unit) : ICommandHandler<UpdateProductCommand>
 {
     public async Task<Result> HandleAsync(UpdateProductCommand command, CancellationToken cancellationToken)
     {

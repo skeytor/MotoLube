@@ -9,8 +9,7 @@ namespace MotoLube.Application.UseCases.Products.Create;
 
 public sealed record CreateProductCommand(CreateProductRequest Request) : ICommand<Guid>;
 
-internal sealed class CreateProductCommandHandler(IProductRepository repo, IUnitOfWork unit) 
-    : ICommandHandler<CreateProductCommand, Guid>
+internal sealed class CreateProductCommandHandler(IProductRepository repo, IUnitOfWork unit) : ICommandHandler<CreateProductCommand, Guid>
 {
     public async Task<Result<Guid>> HandleAsync(CreateProductCommand command, CancellationToken cancellationToken)
     {
