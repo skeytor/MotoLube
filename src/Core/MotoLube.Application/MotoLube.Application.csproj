@@ -16,4 +16,8 @@
     <ProjectReference Include="..\MotoLube.Domain\MotoLube.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="MotoLube.Application.Tests" />
+  </ItemGroup>
+
 </Project>
