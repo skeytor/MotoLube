@@ -1,0 +1,35 @@
+services:
+  motolube.api:
+    image: ${DOCKER_REGISTRY-}motolubeapi
+    container_name: motolube.api
+    build:
+      context: .
+      dockerfile: src/MotoLube.API/Dockerfile
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+    restart: on-failure
+    depends_on:
+      motolube.db:
+        condition: service_healthy
+
+  motolube.db:
+    image: postgres:latest
+    container_name: motolube.db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: motolube
+    ports:
+      - "5432:5432"
+    volumes:
+      - motolube-db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d motolube || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  motolube-db-data:

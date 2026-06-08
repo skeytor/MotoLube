@@ -28,24 +28,24 @@ internal sealed class ProductRepository(AppDbContext context) : Repository<Produ
     public async Task<IReadOnlyCollection<TResult>> GetPagedListAsync<TResult>(
         int page,
         int size,
-        PagingFilters pagingFilters,
+        SearchFilters queryFilters,
         Expression<Func<Product, TResult>> selector,
         CancellationToken cancellationToken = default)
     {
         IQueryable<Product> query = Context.Products.AsNoTracking();
 
-        if (!string.IsNullOrWhiteSpace(pagingFilters.SearchTerm))
+        if (!string.IsNullOrWhiteSpace(queryFilters.SearchTerm))
         {
             query = query.Where(p =>
-                p.Name.Contains(pagingFilters.SearchTerm) ||
-                p.Sku.Contains(pagingFilters.SearchTerm));
+                p.Name.Contains(queryFilters.SearchTerm) ||
+                p.Sku.Contains(queryFilters.SearchTerm));
         }
 
         Expression<Func<Product, object>> keySelector = _sortableColumns.GetValueOrDefault(
-            pagingFilters.SortColumn!,
+            queryFilters.SortColumn ?? string.Empty,
             defaultValue: p => p.Name);
 
-        query = pagingFilters.SortOrder is SortOrder.Desc
+        query = queryFilters.SortOrder is SortOrder.Desc
             ? query.OrderByDescending(keySelector)
             : query.OrderBy(keySelector);
 

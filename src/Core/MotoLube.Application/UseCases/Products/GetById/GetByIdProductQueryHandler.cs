@@ -8,8 +8,7 @@ namespace MotoLube.Application.UseCases.Products.GetById;
 
 public sealed record GetByIdProductQuery(Guid ProductId) : IQuery<ProductResponse>;
 
-internal sealed class GetByIdProductQueryHandler(IProductRepository repo) 
-    : IQueryHandler<GetByIdProductQuery, ProductResponse>
+internal sealed class GetByIdProductQueryHandler(IProductRepository repo) : IQueryHandler<GetByIdProductQuery, ProductResponse>
 {
     public async Task<Result<ProductResponse>> HandleAsync(GetByIdProductQuery query, CancellationToken cancellationToken)
     {

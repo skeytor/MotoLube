@@ -24,7 +24,7 @@ public interface IProductRepository : IRepository<Product, Guid>
     Task<IReadOnlyCollection<TResult>> GetPagedListAsync<TResult>(
         int page,
         int size,
-        PagingFilters pagingFilters,
+        SearchFilters pagingFilters,
         Expression<Func<Product, TResult>> selector,
         CancellationToken cancellationToken = default);
 }

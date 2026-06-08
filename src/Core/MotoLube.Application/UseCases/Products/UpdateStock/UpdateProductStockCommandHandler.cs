@@ -5,7 +5,6 @@ using SharedKernel.UnitOfWork;
 
 namespace MotoLube.Application.UseCases.Products.UpdateStock;
 
-
 public sealed record UpdateProductStockCommand(Guid ProductId, int Quantity, UpdateStockOperation Operation) : ICommand;
 
 internal sealed class UpdateProductStockCommandHandler(IProductRepository repo, IUnitOfWork unit) : ICommandHandler<UpdateProductStockCommand>
