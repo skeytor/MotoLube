@@ -1,11 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MotoLube.Domain.Entities;
 using MotoLube.Persistence.Abstractions;
+using SharedKernel.UnitOfWork;
 
 namespace MotoLube.Persistence;
 
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options) 
-    : DbContext(options), IAppDbContext
+    : DbContext(options), IAppDbContext, IUnitOfWork
 {
     public DbSet<Product> Products => Set<Product>();
 
